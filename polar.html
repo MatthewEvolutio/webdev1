@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <meta charset="utf-8">
+        <title>Matthew Horan - Polar Co-ords p5.js sketch</title>
+    </head>
+    <body class="polaryellow">
+
+        <nav class="oldNav">
+            <a href="index.html" class="polarbuttons">Home</a>
+            <a href="polar.html" class="polarbuttons">Polar Co-ords</a>
+            <a href="osu.html" class="polarbuttons">osu!</a>
+            <a href="film.html" class="polarbuttons">Film</a> 
+            <a href="band.html" class="polarbuttons">Radiohead</a>   
+        </nav>
+
+        <main class="polaryellow">
+            <article>
+                <section>
+                    <div class="polarorange">
+                        <hr>
+                        <header><h1>Polar Co-ordinates p5.js Sketch</h1></header><!--https://www.w3schools.com/html/html_scripts.asp Adding scripts-->
+                        <hr>
+                    </div>
+
+                    <div><script src="Polar/sketch.js"></script></div>
+                    <p>This is a sketch I made in p5.js to help me better understand how polar co-ordinates work after learning about them in our Mathmatics for Problem Solving module.</p>
+                    <p>I will breakdown the sketch into small chunks to try explain how the program works</p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h2>Global Variables</h2>
+                        <hr>
+                    </div>
+                    <p>
+                        let r; <b>- Variable to store radius</b><br>
+                        let theta; <b>- Variable to store angle</b><br>
+                        let x1; <b>- Temp variable to store previous x</b><br>
+                        let y1; <b>- Temp variable to store previous y</b><br>
+                        let x; <b>- Variable to store current x</b><br>
+                        let y; <b>- Variable to store current y</b><br>
+                        let reset; <b>- Reset button</b><br>
+                        let rslider; <b>- Slider for radius offset</b><br>
+                        let thetaslider; <b>- Slider for angle offset</b><br>
+                        let cnvxpos; <b>- Canvas x offset for HTML Page</b><br>
+                        let cnvypos; <b>- Canvas y offset for HTML Page</b>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange"> 
+                        <hr>
+                        <h2>Setup</h2>
+                        <hr>
+                    </div>
+                    <p> 
+                        angleMode(RADIANS); <b>- Sets angle input to Radians</b><br>
+                        colorMode(HSB); <b>- Sets colour input to Hue, Saturation, Brightness</b>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h3>Canvas Setup</h3>
+                        <hr>
+                    </div>
+                    <p> 
+                        let cnv = createCanvas(500, 500); <b>- Creates Canvas</b><br>
+                        cnvxpos = 0; <b>- x Offset for canvas</b><br>
+                        cnvypos = height/2 + 500; <b>- y Offset for canvas</b><br>
+                        cnv.position(cnvxpos, cnvypos); <b>- Position canvas on HTML Page</b><br>
+                        background(0); <b>- Background colour</b><br>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h3>Setup slider for radius offset</h3>
+                        <hr>
+                    </div>
+                    <p>
+                        rslider = createSlider(0.1, 5, 2.5);<br>
+                        rslider.position(cnvxpos + 10, cnvypos + 40);<br>
+                        rslider.size(80);<br>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h3 class="polarorange">Setup slider for theta offset</h3>
+                        <hr>
+                    </div>
+                    <p>
+                        thetaslider = createSlider(0.1, TWO_PI, (TWO_PI / 5 * 2), 0.05);<br>
+                        thetaslider.position(cnvxpos + 10, cnvypos + 60);<br>
+                        thetaslider.size(80);<br>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h3>Setup Reset button</h3>
+                        <hr>
+                    </div>
+                    <p>
+                        reset = createButton('Reset');<br>
+                        reset.position(cnvxpos + 25, cnvypos + 20);<br>
+                        reset.mousePressed(() => {<br>
+                        r = 0; <b>- Resets radius</b><br>
+                        theta = 0; <b>- Resets theta</b><br>
+                        x = 0; <b>- Resets x</b><br>
+                        y = 0; <b>- Resets y</b><br>
+                        background(0); <b>- Background removes image drawn</b><br>
+                        })<br><br>
+                        r = 0; <b>- Initialise radius</b><br>
+                        theta = 0; <b>- Initialise theta</b><br>
+                    </p>
+                </section>
+
+                <section>
+                    <div class="polarorange">  
+                        <hr>
+                        <h2>Draw</h2>
+                        <hr>
+                    </div>
+                    <p>
+                        translate(width/2, height/2); <b>- Translates to center so we can draw from 0, 0</b><br>
+                        let h = theta % 255; <b>- Sets hue to repeat with angle</b><br>
+                        stroke(h, 255, 255); <b>- Sets stroke</b><br>
+
+                        x1 = x; <b>- Let previous x = x1</b><br>
+                        y1 = y; <b>- Let previous y = y1</b><br>
+
+                        x = r * cos(theta); <b>- Convert polar to cartesian</b><br>
+                        y = r * sin(theta); <b>- Convert polar to cartesian</b><br>
+
+                        line(x, y, x1, y1); <b>- Draws line from previous x, y to current x, y</b><br>
+
+                        stroke(255);<br>
+                        fill(0);<br>
+                        circle(0, 0, 8); <b>- Draws center circle to look nice</b><br>
+
+                        r -= rslider.value(); <b>- Update radius</b><br>
+
+                        theta += thetaslider.value(); <b>- Update angle</b><br>
+                    </p>
+                </section>
+            </article>
+        </main>
+
+        <section>
+            <!-- https://www.w3schools.com/tags/tag_footer.asp -->
+            <footer class="polarorange">
+                <p>Author: Matthew Horan</p>
+                <p><a href="mailto:20093995@mail.wit.ie">20093995@mail.wit.ie</a></p>
+            </footer>
+        </section>
+    </body>
+</html>

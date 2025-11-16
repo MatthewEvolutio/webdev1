@@ -1,0 +1,154 @@
+/* ---------- Alignment ----------*/
+.verticalalign {
+    vertical-align: middle;
+}
+
+/*https://codedamn.com/news/frontend/how-to-put-image-and-text-side-by-side-in-html*/
+.horizontalalign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Link styling ---------- */
+.oldNav a{
+    margin: 50px 0px;
+    padding: 8px;
+    font-family: fantasy, copperplate;
+    color: #2a2d30;
+}
+
+a:visited{
+    color: aqua;
+}
+
+a:link{
+    color:darkorange;
+}
+
+a:hover{
+    background-color: black;
+}
+
+a:active{
+    background-color:white;
+}
+
+/* ---------- Index styling ----------*/
+.index{
+    background-image: url("../images/background.png"); /* https://papers.co/wallpaper/papers.co-vy14-simple-dark-pattern-background-25-wallpaper.jpg */
+}
+
+.indexgreen{
+    background-color: #E0FF4F;
+}
+
+.indexblue{
+    background-color: #0B3954;
+    color: white;
+}
+
+.indexbuttons{
+    background-color: #0B3954;
+    color: white;
+}
+
+.indexbuttons:hover{
+    background-color: #E0FF4F;
+    color: black;
+}
+
+.indexbuttons:hover:visited{
+    color: black;
+}
+
+.indexbuttons:visited{
+    color: white;
+}
+
+/*---------- Polar styling ----------*/
+.polarbuttons{
+    background-color:#F5EE9E;
+    color:#2a2d30;
+}
+
+.polarbuttons:hover{
+    background-color: #F49E4C;
+}
+
+.polarbuttons:visited{
+    color:#2a2d30;
+}
+
+.polaryellow{
+    background-color: #F5EE9E;
+}
+
+.polarorange{
+    background-color: #F49E4C;
+}
+
+.polarorange a{
+    color: white;
+}
+
+/* ---------- osu! styling ---------- */
+.osublue{
+    background-color: #5C9D9F;
+    color: #2a2d30;
+}
+
+.osudarkpink{
+    background-color: #C13D50;
+    color: white;
+}
+
+.osupink{
+    background-color: #dc98a4;
+    color: white;
+}
+
+.osupurple{
+    background-color: #35324c;
+    color: white;
+}
+
+.osubuttons{
+    color: #2a2d30;   
+}
+
+.osubuttons:hover{
+    background-color: #dc98a4;
+}
+
+.osubuttons:visited{
+    color: #2a2d30;   
+}
+
+/* ---------- Radiohead styling ---------- */
+
+.bandred{
+    background-color: crimson;
+}
+
+.bandrust{
+    background-color: coral;
+    margin-top: -8px;
+} 
+
+#radioheadfooter{
+    margin-top: 15px;
+}
+
+/* ---------- Oppenhiemer styling ---------- */
+
+.oppenslategrey{
+    background-color: darkslategrey
+}
+
+.oppengrey{
+    background-color: dimgray;
+    margin-top: -8px;
+}
+
+
